@@ -59,12 +59,21 @@ test/                Automated tests
 | GET | `/api/reports/gst-reconciliation` | GST Audit: invoice vs ledger |
 | GET | `/orders/:id/invoice` | Printable tax invoice |
 
+## Tests
+
+`npm test` runs every `*.test.js` file in `test/` with Node's built-in runner (no extra dependencies). Tests that need data load a fresh in-memory copy of `data/db.json`; the API tests restore the file afterwards.
+
+| File | Covers |
+| --- | --- |
+| `test/invoice.test.js` | Ticket 1: invoice figures match checkout (HSN slabs, coupon cap, discount before GST) |
+| `test/orders-khata.test.js` | Ticket 2: newest-first order history, date-range filters, Khata settlement amounts |
+
 ## Practice tickets
 
 | Ticket | Area | Files | Status |
 | --- | --- | --- | --- |
 | 1 | Invoice and GST mismatch | `lib/invoice.js` | Fixed: invoice now reuses `pricing.computeTotals`; GST Audit 8/8 |
-| 2 | Order History sort, date filters, Khata settlement | `lib/orders.js` (list), `lib/dates.js`, `lib/ledger.js`, `routes/customers.js` | Open |
+| 2 | Order History sort, date filters, Khata settlement | `lib/orders.js` (list), `lib/dates.js`, `lib/ledger.js`, `routes/customers.js` | Fixed: dates compared as ISO keys; settlement amounts converted to numbers |
 | 3 | Last sellable unit, cancelled stock not returned | `lib/inventory.js`, `lib/orders.js` (cancel) | Open |
 
 ## Contributing
