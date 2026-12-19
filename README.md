@@ -64,7 +64,7 @@ test/                Automated tests
 | Ticket | Area | Files | Status |
 | --- | --- | --- | --- |
 | 1 | Invoice and GST mismatch | `lib/invoice.js` | Fixed: invoice now reuses `pricing.computeTotals`; GST Audit 8/8 |
-| 2 | Order History sort, date filters, Khata settlement | `lib/orders.js` (list), `lib/dates.js`, `lib/ledger.js`, `routes/customers.js` | Open |
+| 2 | Order History sort, date filters, Khata settlement | `lib/orders.js` (list), `lib/dates.js`, `lib/ledger.js`, `routes/customers.js` | Fixed: dates compared as ISO keys; settlement amounts converted to numbers |
 | 3 | Last sellable unit, cancelled stock not returned | `lib/inventory.js`, `lib/orders.js` (cancel) | Open |
 
 ## Contributing
