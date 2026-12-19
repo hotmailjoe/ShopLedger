@@ -65,7 +65,7 @@ test/                Automated tests
 | --- | --- | --- | --- |
 | 1 | Invoice and GST mismatch | `lib/invoice.js` | Fixed: invoice now reuses `pricing.computeTotals`; GST Audit 8/8 |
 | 2 | Order History sort, date filters, Khata settlement | `lib/orders.js` (list), `lib/dates.js`, `lib/ledger.js`, `routes/customers.js` | Open |
-| 3 | Last sellable unit, cancelled stock not returned | `lib/inventory.js`, `lib/orders.js` (cancel) | Open |
+| 3 | Last sellable unit, cancelled stock not returned | `lib/inventory.js`, `lib/orders.js` (cancel) | Fixed: last sellable unit allowed; cancel restocks physical stock |
 
 ## Contributing
 
