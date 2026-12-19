@@ -59,6 +59,15 @@ test/                Automated tests
 | GET | `/api/reports/gst-reconciliation` | GST Audit: invoice vs ledger |
 | GET | `/orders/:id/invoice` | Printable tax invoice |
 
+## Tests
+
+`npm test` runs every `*.test.js` file in `test/` with Node's built-in runner (no extra dependencies). Tests that need data load a fresh in-memory copy of `data/db.json`; the API tests restore the file afterwards.
+
+| File | Covers |
+| --- | --- |
+| `test/invoice.test.js` | Ticket 1: invoice figures match checkout (HSN slabs, coupon cap, discount before GST) |
+| `test/orders-khata.test.js` | Ticket 2: newest-first order history, date-range filters, Khata settlement amounts |
+
 ## Practice tickets
 
 | Ticket | Area | Files | Status |
