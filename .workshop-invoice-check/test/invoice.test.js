@@ -64,32 +64,32 @@ function checkInvoiceMatchesCheckout(orderId, items, coupon) {
   });
 }
 
-test('CURRENT BEHAVIOUR: order #1001 mixed 5% and 12% slabs, no coupon', function () {
+test('FIXED BEHAVIOUR: order #1001 mixed 5% and 12% slabs, no coupon', function () {
   checkCurrent(1001, [
     line('Rice', 640, 1, '1006'),
     line('Ghee', 450, 1, '0405')
   ], '', {
-    invoice: { subtotal: 1090, discount: 0, tax: 196.2, cgst: 98.1, sgst: 98.1, total: 1286.2, rowGst: [18, 18] },
+    invoice: { subtotal: 1090, discount: 0, tax: 86, cgst: 43, sgst: 43, total: 1176, rowGst: [5, 12] },
     checkout: { subtotal: 1090, discount: 0, tax: 86, cgst: 43, sgst: 43, total: 1176, rowGst: [5, 12] }
   });
 });
 
-test('CURRENT BEHAVIOUR: order #1002 SAVE10 coupon is recomputed on invoice', function () {
+test('FIXED BEHAVIOUR: order #1002 SAVE10 coupon matches checkout', function () {
   checkCurrent(1002, [
     line('Rice', 640, 1, '1006'),
     line('Ghee', 450, 1, '0405')
   ], 'SAVE10', {
-    invoice: { subtotal: 1090, discount: 128.62, tax: 196.2, cgst: 98.1, sgst: 98.1, total: 1157.58, rowGst: [18, 18] },
+    invoice: { subtotal: 1090, discount: 109, tax: 77.4, cgst: 38.7, sgst: 38.7, total: 1058.4, rowGst: [5, 12] },
     checkout: { subtotal: 1090, discount: 109, tax: 77.4, cgst: 38.7, sgst: 38.7, total: 1058.4, rowGst: [5, 12] }
   });
 });
 
-test('CURRENT BEHAVIOUR: order #1004 SAVE10 cap applies only in checkout', function () {
+test('FIXED BEHAVIOUR: order #1004 SAVE10 cap matches checkout', function () {
   checkCurrent(1004, [
     line('Groundnut oil A', 1120, 1, '1508'),
     line('Groundnut oil B', 1120, 1, '1508')
   ], 'SAVE10', {
-    invoice: { subtotal: 2240, discount: 264.32, tax: 403.2, cgst: 201.6, sgst: 201.6, total: 2378.88, rowGst: [18, 18] },
+    invoice: { subtotal: 2240, discount: 150, tax: 104.5, cgst: 52.25, sgst: 52.25, total: 2194.5, rowGst: [5, 5] },
     checkout: { subtotal: 2240, discount: 150, tax: 104.5, cgst: 52.25, sgst: 52.25, total: 2194.5, rowGst: [5, 5] }
   });
 });
