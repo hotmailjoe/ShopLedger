@@ -61,7 +61,7 @@ test/                Automated tests
 
 ## Tests
 
-`npm test` runs every `*.test.js` file in `test/` with Node's built-in runner (no extra dependencies). Tests that need data load a fresh in-memory copy of `data/db.json`; the API tests restore the file afterwards.
+`npm test` runs every `*.test.js` file in `test/` one file at a time with Node's built-in runner (no extra dependencies). Files run sequentially because the API tests temporarily write `data/db.json`. Tests that need data load a fresh in-memory copy of `data/db.json`; the API tests restore the file afterwards.
 
 | File | Covers |
 | --- | --- |
