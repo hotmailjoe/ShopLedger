@@ -1,0 +1,15 @@
+.git
+.gitignore
+node_modules
+npm-debug.log*
+coverage
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+*.bak
+**/*.bak
+data/*
+!data/db.json

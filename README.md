@@ -21,6 +21,10 @@ npm test         # runs the tests in test/ with Node's built-in runner
 
 Data lives in `data/db.json` (12 products, 5 customers, 8 sample orders). The app reads and writes this file directly, so make a copy before experimenting if you want to reset later.
 
+## Rootless container pilot
+
+For a disposable, localhost-only Podman demo on Fedora 45, see [the container pilot guide](docs/container-pilot.md). Use the bundled practice fixture, not real customer data.
+
 ## Project layout
 
 ```
