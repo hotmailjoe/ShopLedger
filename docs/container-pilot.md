@@ -57,4 +57,21 @@ The same OCI recipe and `.dockerignore` can be used with `docker build -f Contai
 
 The packaging was prepared against main commit `fd45f5c8bee77eb0dec777cf234992fe455c9658`. In an isolated Linux checkout with Node.js 24.24.0 and npm 11.21.3, the locked install succeeded and all 25 tests passed. A second locked production install of exactly the application files copied by the Containerfile also passed all 25 tests. Local HTTP smoke checks returned 200 for `/`, `/api/products` (12 products) and `/orders/1002/invoice` (HTML, ₹963.90), and the practice fixture was unchanged afterwards. The upstream image index digest and amd64 platform were verified against the registry.
 
-The validation machine did not have Podman or Docker. These are application-level results, not evidence that the OCI image has been built or run. Run the actual rootless Podman build, image-user inspection, container tests, and port/HTTP smoke commands above on Fedora to finish validating the pilot.
+The initial cloud validation machine did not have Podman or Docker, so those were application-level results only.
+
+### Fedora 45 rootless Podman evidence (2026-12-26)
+
+The repository owner then ran the documented pilot commands on Fedora 45 using rootless Podman 6.2.1 and supplied the terminal output. The following results were observed from that output:
+
+| Check | Result |
+| --- | --- |
+| Pinned OCI image build | All 15 steps completed; tagged `localhost/shopledger:pilot` |
+| Local image ID | `5bf903218b8b70637d4d5f0095cb63e45837bc2b440ed22b9a9aa5fd42a6830e` |
+| Image configured user | `node` |
+| Container test suite | 25 passed, 0 failed, 0 skipped; 302.514 ms |
+| Runtime startup | ShopLedger listening on port 3000 |
+| Published port | `3000/tcp -> 127.0.0.1:3000` |
+| GET `/api/products` | HTTP 200 |
+| GET `/orders/1002/invoice` | HTTP 200 |
+
+**Pilot 01: passed.** The supported scope is the local disposable practice environment only. No Docker runtime, public deployment, persistent data, or production-readiness verification is implied. The test and demo containers are independent; stop the demo after use.
